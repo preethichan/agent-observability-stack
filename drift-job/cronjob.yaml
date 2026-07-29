@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: drift-check
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: drift-check
+              image: REPLACE_WITH_ECR_URI/drift-job:latest
+              env:
+                - name: PROM_URL
+                  value: "http://prometheus-server:9090"
+                - name: PUSHGATEWAY_URL
+                  value: "http://pushgateway:9091"
+          restartPolicy: OnFailure

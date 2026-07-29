@@ -1,0 +1,34 @@
+image:
+  repository: REPLACE_WITH_ECR_URI
+  tag: latest
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  port: 8000
+
+otel:
+  # Points at the OTel Collector service installed alongside (see README)
+  endpoint: "http://otel-collector:4317"
+  serviceName: "mini-openlayer-agent"
+
+anthropic:
+  # Real deployments: pull from a pre-existing K8s Secret, never inline here.
+  secretName: "anthropic-api-key"
+  secretKey: "api-key"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+ingress:
+  enabled: false
+  # Enable + set host/annotations for ALB ingress controller when deployed
+  # behind a customer's VPC with TLS termination at the ALB.
+  host: ""
+  className: "alb"

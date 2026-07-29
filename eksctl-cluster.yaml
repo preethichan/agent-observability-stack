@@ -1,0 +1,27 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: mini-openlayer
+  region: us-east-1
+  version: "1.32"
+
+managedNodeGroups:
+  - name: ng-spot
+    instanceTypes: ["t3.medium", "t3a.medium"]
+    spot: true
+    desiredCapacity: 2
+    minSize: 1
+    maxSize: 3
+    volumeSize: 20
+    iam:
+      withAddonPolicies:
+        cloudWatch: true
+        ebs: true
+
+# IRSA support (so pods can assume scoped IAM roles instead of node-wide creds)
+iam:
+  withOIDC: true
+
+addons:
+  - name: aws-ebs-csi-driver

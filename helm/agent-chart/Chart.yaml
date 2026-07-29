@@ -1,0 +1,5 @@
+apiVersion: v2
+name: mini-openlayer-agent
+description: Instrumented tool-using agent (mini-Openlayer FDE learning project)
+version: 0.1.0
+appVersion: "0.1.0"
